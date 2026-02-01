@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Rahul ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+        }
+        h1 { color: #d81b60; font-size: 1.8rem; }
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 60px;
+        }
+        button {
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+        }
+        #yesBtn { background-color: #ff4081; color: white; margin-right: 15px; }
+        #noBtn {
+            background-color: #9e9e9e;
+            color: white;
+            position: absolute; /* This makes it jump! */
+            transition: 0.1s ease;
+        }
+        img { width: 150px; border-radius: 20px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="displayImg" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5eWJqZmxreGZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/K979pP9H5t3EAdWc0u/giphy.gif" alt="Cute Cat">
+        <h1 id="question">Rahul will you be my valentine ???</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const mainImg = document.getElementById('displayImg');
+
+        // Logic to make the 'No' button run away
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+            const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // The "Yes" click event with confetti
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "YAY! Love you Rahul! ❤️";
+            noBtn.style.display = 'none';
+            mainImg.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5eWJqZmxreGZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6bmZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/m8fXv77D2N967732d/giphy.gif";
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        });
+    </script>
+</body>
+</html>
+
